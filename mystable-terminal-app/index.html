@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYSTABLE FINANCIAL TERMINAL v2.0</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+  --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+  --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+  --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+  --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+  --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+  --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+  --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  
+  /* 1970s Earth Tone Theme Colors */
+  --retro-warm-cream: #f4f1eb;
+  --retro-soft-tan: #e8dcc0;
+  --retro-rich-brown: #8b4513;
+  --retro-burnt-orange: #cc5500;
+  --retro-deep-gold: #b8860b;
+  --retro-dark-chocolate: #3c2415;
+  --retro-olive-green: #6b8e23;
+  --retro-amber: #ffbf00;
+  --retro-wood-brown: #8b4513;
+  --retro-copper: #b87333;
+  --retro-mahogany: #c04000;
+  --retro-beige: #f5f5dc;
+  --retro-cognac: #a0522d;
+  --retro-rust: #b7410e;
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* RGB versions for opacity control (Dark Mode) */
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    /* Background color tokens (Dark Mode) */
+    --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+    --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+    --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+    --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+    --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+    --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+    --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+    --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+    /* 1970s Earth Tone Semantic Colors */
+    --color-background: var(--retro-warm-cream);
+    --color-surface: var(--retro-soft-tan);
+    --color-text: var(--retro-dark-chocolate);
+    --color-text-secondary: var(--retro-cognac);
+    --color-primary: var(--retro-rich-brown);
+    --color-primary-hover: var(--retro-mahogany);
+    --color-primary-active: var(--retro-wood-brown);
+    --color-secondary: rgba(204, 85, 0, 0.15);
+    --color-secondary-hover: rgba(204, 85, 0, 0.25);
+    --color-secondary-active: rgba(204, 85, 0, 0.35);
+    --color-border: rgba(139, 69, 19, 0.3);
+    --color-error: var(--retro-rust);
+    --color-success: var(--retro-olive-green);
+    --color-warning: var(--retro-amber);
+    --color-info: var(--retro-copper);
+    --color-focus-ring: rgba(139, 69, 19, 0.3);
+    --color-btn-primary-text: var(--retro-warm-cream);
+    --color-card-border: rgba(139, 69, 19, 0.2);
+    --color-card-border-inner: rgba(139, 69, 19, 0.15);
+    --shadow-inset-sm: inset 0 2px 4px rgba(139, 69, 19, 0.1),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.1);
+    --color-border-secondary: rgba(139, 69, 19, 0.2);
+    --color-select-caret: rgba(60, 36, 21, 0.8);
+
+    /* RGB versions for dark mode */
+    --color-success-rgb: 16, 185, 129;
+    --color-error-rgb: 239, 68, 68;
+    --color-warning-rgb: 245, 158, 11;
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+/* 1970s Earth Tone Theme */
+body {
+  --color-background: var(--retro-warm-cream);
+  --color-surface: var(--retro-soft-tan);
+  --color-text: var(--retro-dark-chocolate);
+  --color-text-secondary: var(--retro-cognac);
+  --color-primary: var(--retro-rich-brown);
+  --color-primary-hover: var(--retro-mahogany);
+  --color-primary-active: var(--retro-wood-brown);
+  --color-border: rgba(139, 69, 19, 0.3);
+  --color-error: var(--retro-rust);
+  --color-success: var(--retro-olive-green);
+  --color-warning: var(--retro-amber);
+  --color-card-border: rgba(139, 69, 19, 0.2);
+  --color-secondary: rgba(204, 85, 0, 0.15);
+  --color-secondary-hover: rgba(204, 85, 0, 0.25);
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(184, 134, 11, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(139, 69, 19, 0.08) 0%, transparent 50%);
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--color-background);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(135deg, rgba(139, 69, 19, 0.03) 0%, rgba(204, 85, 0, 0.02) 50%, rgba(184, 134, 11, 0.03) 100%),
+    radial-gradient(ellipse at top left, rgba(139, 69, 19, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(184, 134, 11, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--retro-dark-chocolate);
+  letter-spacing: var(--letter-spacing-tight);
+  text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.15);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+h2 {
+  font-size: var(--font-size-3xl);
+}
+h3 {
+  font-size: var(--font-size-2xl);
+}
+h4 {
+  font-size: var(--font-size-xl);
+}
+h5 {
+  font-size: var(--font-size-lg);
+}
+h6 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0 0 var(--space-16) 0;
+}
+
+a {
+  color: var(--retro-rich-brown);
+  text-decoration: none;
+  transition: all var(--duration-fast) var(--ease-standard);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--retro-deep-gold), var(--retro-burnt-orange));
+  transition: width var(--duration-normal) var(--ease-standard);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+a:hover {
+  color: var(--retro-mahogany);
+  text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.2);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, 
+    var(--retro-rich-brown) 0%, 
+    var(--retro-mahogany) 30%, 
+    var(--retro-rich-brown) 70%, 
+    var(--retro-wood-brown) 100%);
+  color: var(--retro-warm-cream);
+  border: 2px solid var(--retro-deep-gold);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 
+    0 6px 16px rgba(139, 69, 19, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, 
+    var(--retro-mahogany) 0%, 
+    var(--retro-rust) 30%, 
+    var(--retro-mahogany) 70%, 
+    var(--retro-rich-brown) 100%);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 20px rgba(139, 69, 19, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn--primary:active {
+  background: linear-gradient(135deg, 
+    var(--retro-wood-brown) 0%, 
+    var(--retro-rich-brown) 50%, 
+    var(--retro-wood-brown) 100%);
+  transform: translateY(1px);
+  box-shadow: 
+    0 2px 8px rgba(139, 69, 19, 0.4),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn--secondary {
+  background: linear-gradient(135deg, 
+    var(--retro-burnt-orange) 0%, 
+    var(--retro-copper) 50%, 
+    var(--retro-burnt-orange) 100%);
+  color: var(--retro-warm-cream);
+  border: 2px solid var(--retro-amber);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 
+    0 4px 12px rgba(204, 85, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn--secondary:hover {
+  background: linear-gradient(135deg, 
+    var(--retro-copper) 0%, 
+    var(--retro-rust) 50%, 
+    var(--retro-copper) 100%);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 16px rgba(204, 85, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn--secondary:active {
+  background: var(--color-secondary-active);
+}
+
+.btn--outline {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--retro-cognac);
+  color: var(--retro-cognac);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--outline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 69, 19, 0.1) 50%, 
+    transparent 100%);
+  transition: left 0.5s ease;
+}
+
+.btn--outline:hover::before {
+  left: 100%;
+}
+
+.btn--outline:hover {
+  background: rgba(139, 69, 19, 0.15);
+  color: var(--retro-dark-chocolate);
+  border-color: var(--retro-rich-brown);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+}
+
+.btn--sm {
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.btn--lg {
+  padding: var(--space-10) var(--space-20);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form elements */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--retro-dark-chocolate);
+  background: linear-gradient(135deg, 
+    var(--retro-beige) 0%, 
+    var(--retro-warm-cream) 50%, 
+    var(--retro-beige) 100%);
+  border: 2px solid var(--retro-copper);
+  border-radius: var(--radius-lg);
+  transition: all var(--duration-normal) var(--ease-standard);
+  box-shadow: 
+    inset 0 2px 4px rgba(139, 69, 19, 0.1),
+    0 2px 4px rgba(139, 69, 19, 0.05);
+  font-family: var(--font-family-mono);
+}
+
+textarea.form-control {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+}
+
+select.form-control {
+  padding: var(--space-12) var(--space-16);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238b4513' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-16) center;
+  background-size: 20px;
+  padding-right: var(--space-32);
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-control:focus {
+  border-color: var(--retro-deep-gold);
+  outline: none;
+  box-shadow: 
+    inset 0 2px 4px rgba(139, 69, 19, 0.15),
+    0 0 0 3px rgba(184, 134, 11, 0.3),
+    0 4px 12px rgba(184, 134, 11, 0.2);
+  background: linear-gradient(135deg, 
+    var(--retro-warm-cream) 0%, 
+    var(--retro-beige) 50%, 
+    var(--retro-warm-cream) 100%);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-10);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-md);
+  color: var(--retro-cognac);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.1);
+}
+
+.form-group {
+  margin-bottom: var(--space-16);
+}
+
+/* Card component */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__body {
+  padding: var(--space-16);
+}
+
+.card__header,
+.card__footer {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+/* Status indicators */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.status--success {
+  background-color: rgba(var(--color-success-rgb, 33, 128, 141), var(--status-bg-opacity));
+  color: var(--color-success);
+  border: 1px solid rgba(var(--color-success-rgb, 33, 128, 141), var(--status-border-opacity));
+}
+
+.status--error {
+  background-color: rgba(var(--color-error-rgb, 192, 21, 47), var(--status-bg-opacity));
+  color: var(--color-error);
+  border: 1px solid rgba(var(--color-error-rgb, 192, 21, 47), var(--status-border-opacity));
+}
+
+.status--warning {
+  background-color: rgba(var(--color-warning-rgb, 168, 75, 47), var(--status-bg-opacity));
+  color: var(--color-warning);
+  border: 1px solid rgba(var(--color-warning-rgb, 168, 75, 47), var(--status-border-opacity));
+}
+
+.status--info {
+  background-color: rgba(var(--color-info-rgb, 98, 108, 113), var(--status-bg-opacity));
+  color: var(--color-info);
+  border: 1px solid rgba(var(--color-info-rgb, 98, 108, 113), var(--status-border-opacity));
+}
+
+/* Container layout */
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--space-16);
+  padding-left: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: var(--container-sm);
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-4 {
+  gap: var(--space-4);
+}
+.gap-8 {
+  gap: var(--space-8);
+}
+.gap-16 {
+  gap: var(--space-16);
+}
+
+/* Custom styles for DeFi app */
+.app-header {
+  background: linear-gradient(135deg, 
+    var(--retro-soft-tan) 0%, 
+    var(--retro-warm-cream) 50%, 
+    var(--retro-soft-tan) 100%);
+  border-bottom: 3px solid var(--retro-rich-brown);
+  padding: var(--space-20) 0;
+  box-shadow: 
+    0 4px 12px rgba(139, 69, 19, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--retro-deep-gold) 20%, 
+    var(--retro-burnt-orange) 50%, 
+    var(--retro-deep-gold) 80%, 
+    transparent 100%);
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--retro-rich-brown);
+  text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+  letter-spacing: -0.02em;
+}
+
+.app-logo span:first-child {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 2px 4px rgba(139, 69, 19, 0.4));
+  background: linear-gradient(135deg, var(--retro-deep-gold), var(--retro-burnt-orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.nav-tab {
+  padding: var(--space-10) var(--space-20);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--retro-cognac);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  font-weight: var(--font-weight-semibold);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-tab::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(184, 134, 11, 0.3) 50%, 
+    transparent 100%);
+  transition: left 0.5s ease;
+}
+
+.nav-tab:hover::before {
+  left: 100%;
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, 
+    var(--retro-rich-brown) 0%, 
+    var(--retro-mahogany) 50%, 
+    var(--retro-rich-brown) 100%);
+  color: var(--retro-warm-cream);
+  border-color: var(--retro-deep-gold);
+  box-shadow: 
+    0 4px 12px rgba(139, 69, 19, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.nav-tab:hover:not(.active) {
+  background: rgba(204, 85, 0, 0.2);
+  color: var(--retro-dark-chocolate);
+  border-color: var(--retro-burnt-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(204, 85, 0, 0.25);
+}
+
+.wallet-section {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
+}
+
+.balance-card {
+  background: linear-gradient(135deg, 
+    var(--retro-beige) 0%, 
+    var(--retro-soft-tan) 50%, 
+    var(--retro-beige) 100%);
+  padding: var(--space-20);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--retro-copper);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 24px rgba(139, 69, 19, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(139, 69, 19, 0.1);
+}
+
+.balance-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--retro-deep-gold) 0%, 
+    var(--retro-burnt-orange) 50%, 
+    var(--retro-deep-gold) 100%);
+}
+
+.balance-card::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, 
+    rgba(184, 134, 11, 0.1) 0%, 
+    rgba(139, 69, 19, 0.05) 70%, 
+    transparent 100%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.balance-label {
+  font-size: var(--font-size-sm);
+  color: var(--retro-cognac);
+  margin-bottom: var(--space-6);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 1;
+}
+
+.balance-amount {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--retro-dark-chocolate);
+  font-family: var(--font-family-mono);
+  text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.section-card {
+  background: linear-gradient(135deg, 
+    var(--retro-soft-tan) 0%, 
+    var(--retro-beige) 30%, 
+    var(--retro-soft-tan) 70%, 
+    var(--retro-beige) 100%);
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--retro-rich-brown);
+  padding: var(--space-32);
+  margin-bottom: var(--space-32);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 12px 32px rgba(139, 69, 19, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(139, 69, 19, 0.1);
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, 
+    var(--retro-deep-gold) 0%, 
+    var(--retro-amber) 25%, 
+    var(--retro-burnt-orange) 50%, 
+    var(--retro-amber) 75%, 
+    var(--retro-deep-gold) 100%);
+}
+
+.section-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, 
+    rgba(184, 134, 11, 0.08) 0%, 
+    rgba(139, 69, 19, 0.04) 40%, 
+    transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.section-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-20);
+  color: var(--retro-dark-chocolate);
+  text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.2);
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.02em;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    var(--retro-deep-gold) 0%, 
+    var(--retro-burnt-orange) 100%);
+  border-radius: 2px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+}
+
+.health-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.health-indicator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1;
+}
+
+.health-indicator.healthy {
+  background: linear-gradient(135deg, 
+    rgba(107, 142, 35, 0.15) 0%, 
+    rgba(107, 142, 35, 0.1) 50%, 
+    rgba(107, 142, 35, 0.15) 100%);
+  color: var(--retro-olive-green);
+  border: 2px solid var(--retro-olive-green);
+  box-shadow: 
+    0 4px 12px rgba(107, 142, 35, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.health-indicator.healthy::before {
+  background: linear-gradient(90deg, 
+    var(--retro-olive-green) 0%, 
+    rgba(107, 142, 35, 0.7) 50%, 
+    var(--retro-olive-green) 100%);
+}
+
+.health-indicator.warning {
+  background: linear-gradient(135deg, 
+    rgba(255, 191, 0, 0.15) 0%, 
+    rgba(255, 191, 0, 0.1) 50%, 
+    rgba(255, 191, 0, 0.15) 100%);
+  color: var(--retro-amber);
+  border: 2px solid var(--retro-amber);
+  box-shadow: 
+    0 4px 12px rgba(255, 191, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.health-indicator.warning::before {
+  background: linear-gradient(90deg, 
+    var(--retro-amber) 0%, 
+    rgba(255, 191, 0, 0.7) 50%, 
+    var(--retro-amber) 100%);
+}
+
+.health-indicator.danger {
+  background: linear-gradient(135deg, 
+    rgba(183, 65, 14, 0.15) 0%, 
+    rgba(183, 65, 14, 0.1) 50%, 
+    rgba(183, 65, 14, 0.15) 100%);
+  color: var(--retro-rust);
+  border: 2px solid var(--retro-rust);
+  box-shadow: 
+    0 4px 12px rgba(183, 65, 14, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.health-indicator.danger::before {
+  background: linear-gradient(90deg, 
+    var(--retro-rust) 0%, 
+    rgba(183, 65, 14, 0.7) 50%, 
+    var(--retro-rust) 100%);
+}
+
+.transaction-preview {
+  background: linear-gradient(135deg, 
+    rgba(184, 134, 11, 0.08) 0%, 
+    rgba(139, 69, 19, 0.06) 50%, 
+    rgba(184, 134, 11, 0.08) 100%);
+  border: 2px solid var(--retro-deep-gold);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  margin: var(--space-20) 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 16px rgba(184, 134, 11, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.transaction-preview::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    var(--retro-deep-gold) 0%, 
+    var(--retro-amber) 50%, 
+    var(--retro-deep-gold) 100%);
+}
+
+.transaction-preview::after {
+  content: '📊';
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  opacity: 0.3;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-10);
+  color: var(--retro-cognac);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  z-index: 1;
+}
+
+.preview-row:last-child {
+  margin-bottom: 0;
+  font-weight: var(--font-weight-bold);
+  padding-top: var(--space-12);
+  border-top: 2px solid var(--retro-copper);
+  color: var(--retro-dark-chocolate);
+  font-size: var(--font-size-lg);
+}
+
+.connected-wallet {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--space-16);
+  background: linear-gradient(135deg, 
+    rgba(107, 142, 35, 0.15) 0%, 
+    rgba(107, 142, 35, 0.1) 50%, 
+    rgba(107, 142, 35, 0.15) 100%);
+  border: 2px solid var(--retro-olive-green);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-md);
+  color: var(--retro-olive-green);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 
+    0 4px 12px rgba(107, 142, 35, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  font-family: var(--font-family-mono);
+}
+
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.toast {
+  position: fixed;
+  top: var(--space-24);
+  right: var(--space-24);
+  padding: var(--space-16) var(--space-20);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  z-index: 1000;
+  transition: all var(--duration-normal) var(--ease-standard);
+  min-width: 300px;
+  box-shadow: 
+    0 12px 32px rgba(139, 69, 19, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.toast.success {
+  background: linear-gradient(135deg, 
+    var(--retro-olive-green) 0%, 
+    rgba(107, 142, 35, 0.9) 100%);
+  color: var(--retro-warm-cream);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, 
+    var(--retro-rust) 0%, 
+    rgba(183, 65, 14, 0.9) 100%);
+  color: var(--retro-warm-cream);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.toast.info {
+  background: linear-gradient(135deg, 
+    var(--retro-deep-gold) 0%, 
+    rgba(184, 134, 11, 0.9) 100%);
+  color: var(--retro-dark-chocolate);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.hidden {
+  display: none;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+  
+  .balance-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+  
+  .nav-tabs {
+    flex-direction: column;
+    width: 100%;
+    gap: var(--space-8);
+  }
+  
+  .nav-tab {
+    padding: var(--space-12) var(--space-16);
+    text-align: center;
+  }
+  
+  .app-nav {
+    flex-direction: column;
+    gap: var(--space-20);
+    align-items: stretch;
+  }
+  
+  .app-logo {
+    justify-content: center;
+    font-size: var(--font-size-xl);
+  }
+  
+  .section-card {
+    padding: var(--space-20);
+    margin-bottom: var(--space-20);
+  }
+  
+  .section-title {
+    font-size: var(--font-size-2xl);
+    text-align: center;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Playfair+Display:wght@400;700;900&display=swap');
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+}
+
+/* Add vintage typography styling */
+.retro-heading {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--retro-dark-chocolate);
+}
+
+.retro-body {
+  font-family: 'Merriweather', serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Vintage decorative elements */
+.vintage-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--retro-deep-gold) 20%, 
+    var(--retro-burnt-orange) 50%, 
+    var(--retro-deep-gold) 80%, 
+    transparent 100%);
+  margin: var(--space-24) 0;
+  position: relative;
+}
+
+.vintage-divider::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--retro-warm-cream);
+  color: var(--retro-deep-gold);
+  padding: 0 var(--space-8);
+  font-size: var(--font-size-sm);
+}
+    
+    /* Final retro touches */
+    .retro-pattern {
+      background-image: 
+        radial-gradient(circle at 2px 2px, rgba(139, 69, 19, 0.1) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    
+    .wood-texture {
+      position: relative;
+    }
+    
+    .wood-texture::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        linear-gradient(90deg, 
+          rgba(139, 69, 19, 0.05) 0%, 
+          transparent 10%, 
+          rgba(139, 69, 19, 0.03) 20%, 
+          transparent 30%),
+        linear-gradient(0deg, 
+          rgba(160, 82, 45, 0.02) 0%, 
+          transparent 5%);
+      pointer-events: none;
+    }
+    
+    /* Enhance shadows for depth */
+    .retro-depth {
+      box-shadow: 
+        0 1px 3px rgba(139, 69, 19, 0.12),
+        0 1px 2px rgba(139, 69, 19, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Vintage button glow effect */
+    .btn--primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.2) 50%, 
+        transparent 100%);
+      transition: left 0.8s ease;
+    }
+    
+    .btn--primary:hover::after {
+      left: 100%;
+    }
+    </style>
+</head>
+<body>
+    <div class="terminal-container">
+        <!-- CRT Bezel -->
+        <div class="crt-bezel">
+            <div class="crt-screen">
+                <!-- Scan Lines -->
+                <div class="scan-lines"></div>
+                
+                <!-- Terminal Header -->
+                <header class="terminal-header">
+                    <div class="terminal-border-top">┌─────────────────────────────────────────────────────────────────────────────┐</div>
+                    <div class="terminal-title">│  MYSTABLE FINANCIAL TERMINAL v2.0                     [SYSTEM OPERATIONAL] │</div>
+                    <div class="terminal-status">│  NETWORK: TESTNET    TIME: <span id="terminal-time">00:00:00</span>    USER: <span id="terminal-user">GUEST</span>           │</div>
+                    <div class="terminal-border-bottom">└─────────────────────────────────────────────────────────────────────────────┘</div>
+                    
+                    <!-- ASCII Logo -->
+                    <div class="ascii-logo">
+███╗   ███╗██╗   ██╗███████╗████████╗ █████╗ ██████╗ ██╗     ███████╗
+████╗ ████║╚██╗ ██╔╝██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██║     ██╔════╝
+██╔████╔██║ ╚████╔╝ ███████╗   ██║   ███████║██████╔╝██║     █████╗  
+██║╚██╔╝██║  ╚██╔╝  ╚════██║   ██║   ██╔══██║██╔══██╗██║     ██╔══╝  
+██║ ╚═╝ ██║   ██║   ███████║   ██║   ██║  ██║██████╔╝███████╗███████╗
+╚═╝     ╚═╝   ╚═╝   ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═════╝ ╚══════╝╚══════╝
+                                                                        
+                    </div>
+                </header>
+
+                <!-- Terminal Main Interface -->
+                <main class="terminal-main">
+                    <!-- Connection Status -->
+                    <div class="connection-section">
+                        <div class="terminal-prompt">MYSTABLE-TERM> <span class="command">connect_wallet</span></div>
+                        <div id="connection-status" class="terminal-output">
+[INFO] Wallet connection required to access DeFi functions<br>
+[READY] Press ENTER to initiate connection sequence
+                        </div>
+                        <button id="wallet-btn" class="terminal-button" onclick="toggleWallet()">
+                            &gt; CONNECT WALLET
+                        </button>
+                    </div>
+                    
+                    <!-- Balance Dashboard -->
+                    <div class="balance-section" id="balance-dashboard" style="display: none;">
+                        <div class="terminal-prompt">MYSTABLE-TERM> <span class="command">show_balances</span></div>
+                        <div class="balance-table">
+┌─────────────┬─────────────────┬──────────────────┐
+│ ASSET       │ BALANCE         │ STATUS           │
+├─────────────┼─────────────────┼──────────────────┤
+│ MYSTABLE    │ <span id="mystable-balance">0.00</span>            │ [████████████] │
+│ SUI         │ <span id="sui-balance">0.00</span>            │ [████████████] │
+│ USDC        │ <span id="usdc-balance">0.00</span>            │ [████████████] │
+│ USDT        │ <span id="usdt-balance">0.00</span>            │ [████████████] │
+│ DAI         │ <span id="dai-balance">0.00</span>            │ [████████████] │
+└─────────────┴─────────────────┴──────────────────┘
+                        </div>
+                    </div>
+
+                    <!-- Terminal Menu System -->
+                    <div class="terminal-menu" id="main-menu">
+                        <div class="terminal-prompt">MYSTABLE-TERM> <span class="command">main_menu</span></div>
+                        <div class="menu-options">
+┌─ MAIN MENU ─────────────────────────────────────────────────┐
+│                                                             │
+│  [1] VAULT OPERATIONS (CDP)     - Collateralized Debt      │
+│  [2] PSM OPERATIONS (SWAP)      - Peg Stability Module     │
+│  [3] TOKEN FAUCET               - Request test tokens      │
+│  [4] SYSTEM STATUS              - View system information  │
+│  [5] DISCONNECT                 - Terminate session        │
+│                                                             │
+│ SELECT OPTION [1-5]: <span class="cursor-blink">█</span>                              │
+└─────────────────────────────────────────────────────────────┘
+                        </div>
+                        <div class="menu-buttons">
+                            <button class="terminal-button" onclick="showSection('vault')">[1] VAULT OPS</button>
+                            <button class="terminal-button" onclick="showSection('swap')">[2] PSM SWAP</button>
+                            <button class="terminal-button" onclick="showSection('faucet')">[3] FAUCET</button>
+                        </div>
+                    </div>
+
+            <!-- Vault Section -->
+            <div id="vault-section" class="terminal-section" style="display: none;">
+                <div class="terminal-prompt">MYSTABLE-TERM> <span class="command">vault_operations</span></div>
+                <div class="section-header">
+┌─ VAULT OPERATIONS (CDP) ─────────────────────────────────────┐
+│ Collateralized Debt Position Management System              │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+                    
+                <!-- Current Vault Position -->
+                <div id="vault-position" style="display: none;">
+┌─ CURRENT VAULT POSITION ─────────────────────────────────────┐
+│ COLLATERAL (SUI): <span id="vault-collateral">200.00</span>                              │
+│ DEBT (MYSTABLE):  <span id="vault-debt">80.00</span>                               │
+│ MAX BORROW:       <span id="vault-max-borrow">133.33</span>                              │
+│                                                              │
+│ HEALTH RATIO: <span id="health-ratio">187%</span> [<span id="health-bar">████████</span>░░] <span id="health-status">[HEALTHY]</span>    │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+                    
+                <!-- Vault Actions -->
+                <div class="vault-actions">
+┌─ VAULT OPERATIONS ───────────────────────────────────────────┐
+│                                                              │
+│ [D] DEPOSIT &amp; MINT                [R] REPAY &amp; WITHDRAW        │
+│                                                              │
+│ SUI AMOUNT: [ <input id="deposit-amount" class="terminal-input" placeholder="0.0"/> ]  MYSTABLE: [ <input id="repay-amount" class="terminal-input" placeholder="0.0"/> ] │
+│ MINT MYSTABLE: [ <input id="mint-amount" class="terminal-input" placeholder="0.0"/> ]  SUI WITHDRAW: [ <input id="withdraw-amount" class="terminal-input" placeholder="0.0"/> ] │
+│                                                              │
+│ <button class="terminal-cmd-btn" onclick="executeVaultAction(&quot;deposit_mint&quot;)">EXECUTE DEPOSIT</button>    <button class="terminal-cmd-btn" onclick="executeVaultAction(&quot;repay_withdraw&quot;)">EXECUTE REPAY</button>     │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+                    
+                    <!-- Transaction Preview -->
+                    <div id="vault-preview" class="transaction-preview" style="display: none;">
+                        <h4 style="margin-bottom: var(--space-12);">Transaction Preview</h4>
+                        <div class="preview-row">
+                            <span>Action:</span>
+                            <span id="preview-action">-</span>
+                        </div>
+                        <div class="preview-row">
+                            <span>Estimated Gas:</span>
+                            <span>~0.01 SUI</span>
+                        </div>
+                        <div class="preview-row">
+                            <span>New Health Ratio:</span>
+                            <span id="preview-health">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <button class="terminal-button back-btn" onclick="showSection(&quot;menu&quot;)">[ESC] RETURN TO MAIN MENU</button>
+            </div>
+
+            <!-- Swap Section -->
+            <div id="swap-section" class="terminal-section" style="display: none;">
+                <div class="terminal-prompt">MYSTABLE-TERM> <span class="command">psm_operations</span></div>
+                <div class="section-header">
+┌─ PEG STABILITY MODULE (PSM) ─────────────────────────────────┐
+│ Stablecoin Exchange and Arbitrage System                    │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+                    
+                <!-- PSM Swap Interface -->
+                <div class="psm-interface">
+┌─ SWAP OPERATIONS ────────────────────────────────────────────┐
+│                                                              │
+│ FROM TOKEN: [<select id="from-token" class="terminal-select">
+                <option value="USDC">USDC</option>
+                <option value="USDT">USDT</option>
+                <option value="DAI">DAI</option>
+              </select>] AMOUNT: [ <input id="from-amount" class="terminal-input" placeholder="0.0"/> ] │
+│                                                              │
+│           ▼ ▼ ▼ EXCHANGE RATE: 1:1 ▼ ▼ ▼                    │
+│                                                              │
+│ TO TOKEN:   [MYSTABLE] RECEIVE: [ <span id="receive-amount">0.00</span> ]                │
+│                                                              │
+│ <button class="terminal-cmd-btn" onclick="executeSwap(&quot;to_mystable&quot;)">EXECUTE SWAP</button>                                        │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+
+                <!-- Reverse Swap -->
+                <div class="psm-reverse">
+┌─ REVERSE SWAP (MYSTABLE → STABLECOIN) ───────────────────────┐
+│                                                              │
+│ FROM: [MYSTABLE] [ <input id="mystable-amount" class="terminal-input" placeholder="0.0"/> ]                   │
+│ TO:   [<select id="to-token" class="terminal-select">
+                <option value="USDC">USDC</option>
+                <option value="USDT">USDT</option>
+                <option value="DAI">DAI</option>
+              </select>] RECEIVE: [ <span id="reverse-receive">0.00</span> ]                    │
+│                                                              │
+│ <button class="terminal-cmd-btn" onclick="executeSwap(&quot;from_mystable&quot;)">EXECUTE REVERSE</button>                                   │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+                    
+                    <!-- Swap Preview -->
+                    <div id="swap-preview" class="transaction-preview" style="display: none;">
+                        <h4 style="margin-bottom: var(--space-12);">Swap Preview</h4>
+                        <div class="preview-row">
+                            <span>From:</span>
+                            <span id="preview-from">-</span>
+                        </div>
+                        <div class="preview-row">
+                            <span>To:</span>
+                            <span id="preview-to">-</span>
+                        </div>
+                        <div class="preview-row">
+                            <span>Fee:</span>
+                            <span id="preview-fee">-</span>
+                        </div>
+                        <div class="preview-row">
+                            <span>You will receive:</span>
+                            <span id="preview-receive">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <button class="terminal-button back-btn" onclick="showSection(&quot;menu&quot;)">[ESC] RETURN TO MAIN MENU</button>
+            </div>
+
+            <!-- Faucet Section -->
+            <div id="faucet-section" class="terminal-section" style="display: none;">
+                <div class="terminal-prompt">MYSTABLE-TERM> <span class="command">token_faucet</span></div>
+                <div class="section-header">
+┌─ TEST TOKEN FAUCET ──────────────────────────────────────────┐
+│ Request test tokens for development and testing              │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+                
+                <div class="faucet-interface">
+┌─ AVAILABLE TOKENS ───────────────────────────────────────────┐
+│                                                              │
+│ [U] USDC  - Request 1000 USDC tokens                        │
+│ [T] USDT  - Request 1000 USDT tokens                        │
+│ [D] DAI   - Request 1000 DAI tokens                         │
+│                                                              │
+│ COOLDOWN: <span id="faucet-cooldown">READY</span>                                          │
+│                                                              │
+│ <button class="terminal-button" onclick="requestFaucet(&quot;USDC&quot;)">[U] GET USDC</button> <button class="terminal-button" onclick="requestFaucet(&quot;USDT&quot;)">[T] GET USDT</button> <button class="terminal-button" onclick="requestFaucet(&quot;DAI&quot;)">[D] GET DAI</button> │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+                
+                <button class="terminal-button back-btn" onclick="showSection('menu')">[ESC] RETURN TO MAIN MENU</button>
+            </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Terminal Status Bar -->
+        <div class="terminal-status-bar">
+            <div class="status-left">
+                ├─ STATUS: <span id="system-status">OPERATIONAL</span> ├─ CONNECTED: <span id="wallet-status-display">NO</span> ├─ NETWORK: TESTNET
+            </div>
+            <div class="status-right">
+                TIME: <span id="status-time">00:00:00</span> ─┤
+            </div>
+        </div>
+
+        <!-- Terminal Notifications -->
+        <div id="toast-container" class="terminal-notifications"></div>
+    </div>
+
+    <script>
+        // Application State
+        let appState = {
+            walletConnected: false,
+            currentAddress: null,
+            balances: {
+                sui: 0,
+                mystable: 0,
+                usdc: 0,
+                usdt: 0,
+                dai: 0
+            },
+            vaultPosition: {
+                collateral: 0,
+                debt: 0,
+                healthRatio: 0,
+                maxBorrow: 0
+            },
+            activeTab: 'vault',
+            loading: false
+        };
+
+        // Mock data from the configuration
+        const mockData = {
+            address: "0x1234...5678",
+            balances: {
+                sui: 5000.0,
+                mystable: 125.0,
+                usdc: 2500.0,
+                usdt: 1000.0,
+                dai: 500.0
+            },
+            vaultPosition: {
+                collateral: 200.0,
+                debt: 80.0,
+                healthRatio: 187,
+                maxBorrow: 133.33
+            }
+        };
+
+        const stablecoinConfigs = {
+            USDC: { symbol: "USDC", name: "Mock USDC", decimals: 6, fee_bps: 0, icon: "💵", color: "#2775ca" },
+            USDT: { symbol: "USDT", name: "Mock USDT", decimals: 6, fee_bps: 50, icon: "💰", color: "#26a17b" },
+            DAI: { symbol: "DAI", name: "Mock DAI", decimals: 9, fee_bps: 0, icon: "💎", color: "#f4b731" }
+        };
+
+        // Utility Functions
+        function formatNumber(num, decimals = 2) {
+            return new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            }).format(num);
+        }
+
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            
+            toastContainer.appendChild(toast);
+            
+            // Remove toast after 3 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function setLoading(isLoading) {
+            appState.loading = isLoading;
+            document.body.classList.toggle('loading', isLoading);
+            
+            // Disable all buttons during loading
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.disabled = isLoading;
+            });
+        }
+
+        // Wallet Functions
+        function toggleWallet() {
+            if (appState.walletConnected) {
+                disconnectWallet();
+            } else {
+                connectWallet();
+            }
+        }
+
+        function connectWallet() {
+            setLoading(true);
+            
+            // Simulate wallet connection
+            setTimeout(() => {
+                appState.walletConnected = true;
+                appState.currentAddress = mockData.address;
+                appState.balances = { ...mockData.balances };
+                appState.vaultPosition = { ...mockData.vaultPosition };
+                
+                updateWalletUI();
+                updateBalances();
+                updateVaultPosition();
+                setLoading(false);
+                
+                showToast('Wallet connected successfully!', 'success');
+            }, 1500);
+        }
+
+        function disconnectWallet() {
+            appState.walletConnected = false;
+            appState.currentAddress = null;
+            appState.balances = { sui: 0, mystable: 0, usdc: 0, usdt: 0, dai: 0 };
+            appState.vaultPosition = { collateral: 0, debt: 0, healthRatio: 0, maxBorrow: 0 };
+            
+            updateWalletUI();
+            updateBalances();
+            updateVaultPosition();
+            
+            showToast('Wallet disconnected', 'info');
+        }
+
+        function updateWalletUI() {
+            const walletBtn = document.getElementById('wallet-btn');
+            const walletStatus = document.getElementById('wallet-status');
+            const walletAddress = document.getElementById('wallet-address');
+            const balanceDashboard = document.getElementById('balance-dashboard');
+            
+            if (appState.walletConnected) {
+                walletBtn.textContent = 'Disconnect';
+                walletBtn.className = 'btn btn--secondary';
+                walletStatus.classList.remove('hidden');
+                walletAddress.textContent = appState.currentAddress;
+                balanceDashboard.style.display = 'grid';
+            } else {
+                walletBtn.textContent = 'Connect Wallet';
+                walletBtn.className = 'btn btn--primary';
+                walletStatus.classList.add('hidden');
+                balanceDashboard.style.display = 'none';
+            }
+        }
+
+        // Balance Functions
+        function updateBalances() {
+            document.getElementById('mystable-balance').textContent = formatNumber(appState.balances.mystable);
+            document.getElementById('sui-balance').textContent = formatNumber(appState.balances.sui);
+            document.getElementById('usdc-balance').textContent = formatNumber(appState.balances.usdc);
+            document.getElementById('usdt-balance').textContent = formatNumber(appState.balances.usdt);
+            document.getElementById('dai-balance').textContent = formatNumber(appState.balances.dai);
+        }
+
+        // Vault Functions
+        function updateVaultPosition() {
+            const vaultPositionEl = document.getElementById('vault-position');
+            const hasPosition = appState.vaultPosition.collateral > 0 || appState.vaultPosition.debt > 0;
+            
+            if (hasPosition && appState.walletConnected) {
+                vaultPositionEl.style.display = 'block';
+                
+                document.getElementById('vault-collateral').textContent = formatNumber(appState.vaultPosition.collateral);
+                document.getElementById('vault-debt').textContent = formatNumber(appState.vaultPosition.debt);
+                document.getElementById('vault-max-borrow').textContent = formatNumber(appState.vaultPosition.maxBorrow);
+                
+                updateHealthRatio();
+            } else {
+                vaultPositionEl.style.display = 'none';
+            }
+        }
+
+        function updateHealthRatio() {
+            const healthRatio = appState.vaultPosition.healthRatio;
+            const healthRatioEl = document.getElementById('health-ratio');
+            const healthIndicatorEl = document.getElementById('health-indicator');
+            
+            healthRatioEl.textContent = `${healthRatio}%`;
+            
+            // Update health indicator class
+            healthIndicatorEl.className = 'health-indicator';
+            if (healthRatio >= 200) {
+                healthIndicatorEl.classList.add('healthy');
+            } else if (healthRatio >= 150) {
+                healthIndicatorEl.classList.add('warning');
+            } else {
+                healthIndicatorEl.classList.add('danger');
+            }
+        }
+
+        function executeVaultAction(action) {
+            if (!appState.walletConnected) {
+                showToast('Please connect your wallet first', 'error');
+                return;
+            }
+            
+            setLoading(true);
+            
+            if (action === 'deposit_mint') {
+                const depositAmount = parseFloat(document.getElementById('deposit-amount').value) || 0;
+                const mintAmount = parseFloat(document.getElementById('mint-amount').value) || 0;
+                
+                if (depositAmount <= 0 && mintAmount <= 0) {
+                    setLoading(false);
+                    showToast('Please enter valid amounts', 'error');
+                    return;
+                }
+                
+                // Simulate transaction
+                setTimeout(() => {
+                    appState.balances.sui -= depositAmount;
+                    appState.balances.mystable += mintAmount;
+                    appState.vaultPosition.collateral += depositAmount;
+                    appState.vaultPosition.debt += mintAmount;
+                    
+                    // Recalculate health ratio
+                    if (appState.vaultPosition.debt > 0) {
+                        appState.vaultPosition.healthRatio = Math.floor((appState.vaultPosition.collateral * 1.5 / appState.vaultPosition.debt) * 100);
+                    }
+                    
+                    updateBalances();
+                    updateVaultPosition();
+                    
+                    // Clear form
+                    document.getElementById('deposit-amount').value = '';
+                    document.getElementById('mint-amount').value = '';
+                    
+                    setLoading(false);
+                    showToast('Vault action completed successfully!', 'success');
+                }, 2000);
+                
+            } else if (action === 'repay_withdraw') {
+                const repayAmount = parseFloat(document.getElementById('repay-amount').value) || 0;
+                const withdrawAmount = parseFloat(document.getElementById('withdraw-amount').value) || 0;
+                
+                if (repayAmount <= 0 && withdrawAmount <= 0) {
+                    setLoading(false);
+                    showToast('Please enter valid amounts', 'error');
+                    return;
+                }
+                
+                // Simulate transaction
+                setTimeout(() => {
+                    appState.balances.mystable -= repayAmount;
+                    appState.balances.sui += withdrawAmount;
+                    appState.vaultPosition.debt = Math.max(0, appState.vaultPosition.debt - repayAmount);
+                    appState.vaultPosition.collateral = Math.max(0, appState.vaultPosition.collateral - withdrawAmount);
+                    
+                    // Recalculate health ratio
+                    if (appState.vaultPosition.debt > 0) {
+                        appState.vaultPosition.healthRatio = Math.floor((appState.vaultPosition.collateral * 1.5 / appState.vaultPosition.debt) * 100);
+                    } else {
+                        appState.vaultPosition.healthRatio = 0;
+                    }
+                    
+                    updateBalances();
+                    updateVaultPosition();
+                    
+                    // Clear form
+                    document.getElementById('repay-amount').value = '';
+                    document.getElementById('withdraw-amount').value = '';
+                    
+                    setLoading(false);
+                    showToast('Vault action completed successfully!', 'success');
+                }, 2000);
+            }
+        }
+
+        // Swap Functions
+        function executeSwap(direction) {
+            if (!appState.walletConnected) {
+                showToast('Please connect your wallet first', 'error');
+                return;
+            }
+            
+            setLoading(true);
+            
+            if (direction === 'to_mystable') {
+                const fromToken = document.getElementById('from-token').value;
+                const fromAmount = parseFloat(document.getElementById('from-amount').value) || 0;
+                
+                if (fromAmount <= 0) {
+                    setLoading(false);
+                    showToast('Please enter a valid amount', 'error');
+                    return;
+                }
+                
+                const config = stablecoinConfigs[fromToken];
+                const feeAmount = fromAmount * (config.fee_bps / 10000);
+                const receiveAmount = fromAmount - feeAmount;
+                
+                // Simulate transaction
+                setTimeout(() => {
+                    appState.balances[fromToken.toLowerCase()] -= fromAmount;
+                    appState.balances.mystable += receiveAmount;
+                    
+                    updateBalances();
+                    
+                    // Clear form
+                    document.getElementById('from-amount').value = '';
+                    
+                    setLoading(false);
+                    showToast(`Swapped ${formatNumber(fromAmount)} ${fromToken} to ${formatNumber(receiveAmount)} MYSTABLE`, 'success');
+                }, 1500);
+                
+            } else if (direction === 'from_mystable') {
+                const toToken = document.getElementById('to-token').value;
+                const mystableAmount = parseFloat(document.getElementById('mystable-amount').value) || 0;
+                
+                if (mystableAmount <= 0) {
+                    setLoading(false);
+                    showToast('Please enter a valid amount', 'error');
+                    return;
+                }
+                
+                const config = stablecoinConfigs[toToken];
+                const feeAmount = mystableAmount * (config.fee_bps / 10000);
+                const receiveAmount = mystableAmount - feeAmount;
+                
+                // Simulate transaction
+                setTimeout(() => {
+                    appState.balances.mystable -= mystableAmount;
+                    appState.balances[toToken.toLowerCase()] += receiveAmount;
+                    
+                    updateBalances();
+                    
+                    // Clear form
+                    document.getElementById('mystable-amount').value = '';
+                    
+                    setLoading(false);
+                    showToast(`Swapped ${formatNumber(mystableAmount)} MYSTABLE to ${formatNumber(receiveAmount)} ${toToken}`, 'success');
+                }, 1500);
+            }
+        }
+
+        // Faucet Functions
+        function requestFaucet(token) {
+            if (!appState.walletConnected) {
+                showToast('Please connect your wallet first', 'error');
+                return;
+            }
+            
+            setLoading(true);
+            
+            // Simulate faucet request
+            setTimeout(() => {
+                const amount = 1000;
+                appState.balances[token.toLowerCase()] += amount;
+                
+                updateBalances();
+                setLoading(false);
+                
+                showToast(`Received ${formatNumber(amount)} ${token} from faucet!`, 'success');
+            }, 1000);
+        }
+
+        // Tab Functions
+        function switchTab(tab) {
+            // Update active tab state
+            appState.activeTab = tab;
+            
+            // Update tab buttons
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tabEl => {
+                tabEl.classList.remove('active');
+            });
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Show/hide tab content
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(`${tab}-tab`).classList.add('active');
+        }
+
+        // Input Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize UI
+            updateWalletUI();
+            updateBalances();
+            updateVaultPosition();
+            
+            // Add input listeners for real-time previews
+            const depositInput = document.getElementById('deposit-amount');
+            const mintInput = document.getElementById('mint-amount');
+            
+            depositInput.addEventListener('input', updateVaultPreview);
+            mintInput.addEventListener('input', updateVaultPreview);
+            
+            const fromAmountInput = document.getElementById('from-amount');
+            const fromTokenSelect = document.getElementById('from-token');
+            const mystableAmountInput = document.getElementById('mystable-amount');
+            const toTokenSelect = document.getElementById('to-token');
+            
+            fromAmountInput.addEventListener('input', updateSwapPreview);
+            fromTokenSelect.addEventListener('change', updateSwapPreview);
+            mystableAmountInput.addEventListener('input', updateSwapPreview);
+            toTokenSelect.addEventListener('change', updateSwapPreview);
+        });
+
+        function updateVaultPreview() {
+            const depositAmount = parseFloat(document.getElementById('deposit-amount').value) || 0;
+            const mintAmount = parseFloat(document.getElementById('mint-amount').value) || 0;
+            const preview = document.getElementById('vault-preview');
+            
+            if (depositAmount > 0 || mintAmount > 0) {
+                preview.style.display = 'block';
+                
+                let action = '';
+                if (depositAmount > 0 && mintAmount > 0) {
+                    action = `Deposit ${formatNumber(depositAmount)} SUI & Mint ${formatNumber(mintAmount)} MYSTABLE`;
+                } else if (depositAmount > 0) {
+                    action = `Deposit ${formatNumber(depositAmount)} SUI`;
+                } else {
+                    action = `Mint ${formatNumber(mintAmount)} MYSTABLE`;
+                }
+                
+                document.getElementById('preview-action').textContent = action;
+                
+                // Calculate new health ratio
+                const newCollateral = appState.vaultPosition.collateral + depositAmount;
+                const newDebt = appState.vaultPosition.debt + mintAmount;
+                const newHealthRatio = newDebt > 0 ? Math.floor((newCollateral * 1.5 / newDebt) * 100) : 0;
+                
+                document.getElementById('preview-health').textContent = `${newHealthRatio}%`;
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function updateSwapPreview() {
+            const fromAmount = parseFloat(document.getElementById('from-amount').value) || 0;
+            const fromToken = document.getElementById('from-token').value;
+            const mystableAmount = parseFloat(document.getElementById('mystable-amount').value) || 0;
+            const toToken = document.getElementById('to-token').value;
+            const preview = document.getElementById('swap-preview');
+            
+            if (fromAmount > 0) {
+                preview.style.display = 'block';
+                
+                const config = stablecoinConfigs[fromToken];
+                const feeAmount = fromAmount * (config.fee_bps / 10000);
+                const receiveAmount = fromAmount - feeAmount;
+                
+                document.getElementById('preview-from').textContent = `${formatNumber(fromAmount)} ${fromToken}`;
+                document.getElementById('preview-to').textContent = `${formatNumber(receiveAmount)} MYSTABLE`;
+                document.getElementById('preview-fee').textContent = `${formatNumber(feeAmount)} ${fromToken} (${config.fee_bps / 100}%)`;
+                document.getElementById('preview-receive').textContent = `${formatNumber(receiveAmount)} MYSTABLE`;
+                
+            } else if (mystableAmount > 0) {
+                preview.style.display = 'block';
+                
+                const config = stablecoinConfigs[toToken];
+                const feeAmount = mystableAmount * (config.fee_bps / 10000);
+                const receiveAmount = mystableAmount - feeAmount;
+                
+                document.getElementById('preview-from').textContent = `${formatNumber(mystableAmount)} MYSTABLE`;
+                document.getElementById('preview-to').textContent = `${formatNumber(receiveAmount)} ${toToken}`;
+                document.getElementById('preview-fee').textContent = `${formatNumber(feeAmount)} MYSTABLE (${config.fee_bps / 100}%)`;
+                document.getElementById('preview-receive').textContent = `${formatNumber(receiveAmount)} ${toToken}`;
+                
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
